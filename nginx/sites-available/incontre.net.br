@@ -5,8 +5,21 @@
 # HTTPS: após o DNS apontar para este servidor, rodar
 #   sudo certbot --nginx -d incontre.net.br -d www.incontre.net.br
 
+# www -> domínio principal (antes respondia 200 com o mesmo conteúdo: página duplicada para o Google)
 server {
-    server_name incontre.net.br www.incontre.net.br;
+    server_name www.incontre.net.br;
+    listen [::]:443 ssl;
+    listen 443 ssl;
+    ssl_certificate /etc/letsencrypt/live/incontre.net.br/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/incontre.net.br/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+    server_tokens off;
+    return 301 https://incontre.net.br$request_uri;
+}
+
+server {
+    server_name incontre.net.br;
 
     root /var/www/incontre.net.br;
     index index.html;
@@ -16,9 +29,20 @@ server {
 
     server_tokens off;
 
+    # Endereço que não existe dá 404 de verdade (antes devolvia a home com 200)
     location / {
-        try_files $uri $uri/ /index.html;
+        try_files $uri $uri.html $uri/ =404;   # /<slug> serve <slug>.html (páginas de serviço)
     }
+    error_page 404 /404.html;
+    location = /404.html { internal; }
+
+    location /assets/ {
+        expires 30d;
+        add_header Cache-Control "public";
+    }
+
+    gzip on;
+    gzip_types text/plain text/css application/javascript application/json image/svg+xml application/xml;
 
     listen [::]:443 ssl; # managed by Certbot
     listen 443 ssl; # managed by Certbot
@@ -33,7 +57,7 @@ server {
 
 server {
     if ($host = www.incontre.net.br) {
-        return 301 https://$host$request_uri;
+        return 301 https://incontre.net.br$request_uri;
     } # managed by Certbot
 
 

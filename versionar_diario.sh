@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Job semanal (cron, domingo 04:50): commit + push do que mudou em
+# Job diário (cron, 23:50 — desde 03/12/2026, era semanal): commit + push do que mudou em
 #   /IncontreIA          → github useGvee/Incontre.IA  (evolução dos agentes)
+#   /home/ubuntu/projects/GVEE → github useGvee/vps.gvee.com.br  (código do GVEE)
 #   /home/ubuntu/vps.infra → github useGvee/vps.infra  (config do servidor, via coletar.sh)
 # Senhas conhecidas saem pelo filtro git (<SEGREDO:NOME>). Se a varredura achar algo com cara
 # de senha nova, o repositório NÃO é enviado: o commit fica parado e o log registra o arquivo.
 set -uo pipefail
-LOG=/IncontreIA/VPS/Temp/versionar_semanal.log
+LOG=/IncontreIA/VPS/Temp/versionar_diario.log
 DATA=$(date '+%d/%m/%Y')
 exec >>"$LOG" 2>&1
 echo "=== $(date '+%d/%m/%Y %H:%M') ==="
@@ -25,7 +26,7 @@ versionar() {
     git reset -q
     return 2
   fi
-  git commit -q -m "Atualização semanal $DATA
+  git commit -q -m "Atualização diária $DATA
 
 $(git diff --cached --stat | tail -1)
 
@@ -33,4 +34,5 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q origin m
 }
 
 versionar /IncontreIA Incontre.IA
+versionar /home/ubuntu/projects/GVEE GVEE
 /home/ubuntu/vps.infra/coletar.sh >/dev/null && versionar /home/ubuntu/vps.infra vps.infra

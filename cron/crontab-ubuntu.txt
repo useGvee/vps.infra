@@ -7,4 +7,6 @@
 15 1 * * * HOME=/home/ubuntu PATH=/home/ubuntu/.nvm/versions/node/v24.15.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin python3 /IncontreIA/Prime/scripts/agenda_noturna.py >> /IncontreIA/Prime/temp/executor.log 2>&1
 
 # Versionamento semanal no GitHub (Incontre.IA + vps.infra) — domingo 04:50
-50 4 * * 0 HOME=/home/ubuntu /home/ubuntu/vps.infra/versionar_semanal.sh
+50 23 * * * HOME=/home/ubuntu /home/ubuntu/vps.infra/versionar_diario.sh
+45 3 * * * HOME=/home/ubuntu /home/ubuntu/vps.infra/backup/backup_vps.sh
+30 0 * * * /home/ubuntu/llm/vetorizar_doc006.py >> /IncontreIA/Vector/Temp/vetorizar_doc006.log 2>&1  # Vector: vetores dos helps (DOC006) alterados

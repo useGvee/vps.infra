@@ -1,0 +1,21 @@
+[Unit]
+Description=GVEE — Next.js producao (gvee.com.br), porta 3000
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/projects/GVEE
+Environment=NODE_ENV=production
+Environment=PATH=/home/ubuntu/.nvm/versions/node/v24.15.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/home/ubuntu/projects/GVEE/node_modules/.bin/next start -p 3000
+Restart=always
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=20
+StandardOutput=append:/IncontreIA/Vector/Temp/next_start.log
+StandardError=append:/IncontreIA/Vector/Temp/next_start.log
+
+[Install]
+WantedBy=multi-user.target

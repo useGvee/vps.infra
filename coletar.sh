@@ -24,7 +24,7 @@ sudo cp -a /etc/letsencrypt/renewal letsencrypt/
 # cron e systemd
 mkdir -p cron systemd
 crontab -l > cron/crontab-ubuntu.txt
-sudo cp -a /etc/systemd/system/smart-nextjs.service systemd/
+sudo cp -a /etc/systemd/system/gvee-nextjs.service systemd/
 
 # firewall
 mkdir -p firewall
