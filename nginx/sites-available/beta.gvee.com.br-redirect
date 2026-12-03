@@ -1,5 +1,5 @@
 # beta.gvee.com.br (site estático da consultoria) foi desativado em 16/10/2026:
-# conteúdo migrado para gvee.com.br/sob-medida. Arquivo em /IncontreIA/VPS/Projetos/Site_GVEE/beta-arquivo/
+# conteúdo migrado para gvee.com.br/sob-medida. Arquivo em /IncontreIA/Gvee/Projetos/Site_GVEE/beta-arquivo/
 server {
     listen 80;
     listen 443 ssl;

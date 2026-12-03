@@ -15,8 +15,8 @@ CONF=/home/ubuntu/.config/backup-vps
 . "$CONF/s3.env"
 SENHA="$CONF/senha_cripto"
 LOCAL=/home/ubuntu/backup-vps
-LOG=/IncontreIA/Vector/Temp/backup_vps.log
-STATUS=/IncontreIA/Vector/Temp/backup_vps.status
+LOG=/IncontreIA/Gvee/Temp/backup_vps.log
+STATUS=/IncontreIA/Gvee/Temp/backup_vps.status
 DIA=$(date +%F)
 WORK="$LOCAL/$DIA"
 STG="$LOCAL/.stg-$DIA"
